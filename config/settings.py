@@ -115,6 +115,9 @@ USE_I18N = True
 
 USE_TZ = True
 
+# Tracking convention only; this is not guidance about medication safety.
+DOSE_GRACE_PERIOD_MINUTES = 30
+
 
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/

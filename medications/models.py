@@ -43,6 +43,7 @@ class MedicationSchedule(models.Model):
 
     medication = models.ForeignKey(Medication, on_delete=models.CASCADE, related_name='schedules')
     scheduled_time = models.TimeField()
+    tracking_started_at = models.DateTimeField(default=timezone.now, editable=False)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -70,11 +71,16 @@ class DoseLog(models.Model):
         MedicationSchedule, on_delete=models.SET_NULL, null=True, blank=True, related_name='dose_logs'
     )
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='dose_logs')
+    medication = models.ForeignKey(
+        Medication, on_delete=models.SET_NULL, null=True, blank=True, related_name='dose_logs'
+    )
     scheduled_date = models.DateField()
     scheduled_time = models.TimeField(help_text='Original scheduled time; retain for historical records.')
     medication_name = models.CharField(max_length=200, help_text='Medication name at the time of this dose.')
     medication_strength = models.CharField(max_length=100, help_text='Medication strength at the time of this dose.')
     medication_dosage = models.CharField(max_length=100, help_text='Medication dosage at the time of this dose.')
+    medication_form = models.CharField(max_length=10, blank=True)
+    medication_instructions = models.TextField(blank=True)
     status = models.CharField(max_length=10, choices=Status.choices, default=Status.PENDING)
     taken_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -84,6 +90,9 @@ class DoseLog(models.Model):
         ordering = ['-scheduled_date', '-scheduled_time', '-pk']
         constraints = [
             models.UniqueConstraint(fields=['schedule', 'scheduled_date'], name='unique_schedule_dose_date'),
+            models.UniqueConstraint(
+                fields=['medication', 'scheduled_date', 'scheduled_time'], name='unique_medication_dose_occurrence'
+            ),
             models.CheckConstraint(
                 condition=models.Q(status__in=['pending', 'taken', 'missed', 'skipped']),
                 name='dose_log_valid_status',
@@ -98,12 +107,16 @@ class DoseLog(models.Model):
     def clean(self):
         super().clean()
         errors = {}
+        if self.medication_id and self.user_id and self.medication.user_id != self.user_id:
+            errors['medication'] = 'The dose user must own the medication.'
         if self.schedule_id and self.user_id:
             schedule = MedicationSchedule.objects.filter(pk=self.schedule_id).values(
                 'medication__user_id'
             ).first()
             if schedule and schedule['medication__user_id'] != self.user_id:
                 errors['user'] = 'The dose user must own the scheduled medication.'
+            if self.medication_id and self.schedule.medication_id != self.medication_id:
+                errors['medication'] = 'The schedule must belong to the dose medication.'
         if self.status == self.Status.TAKEN and not self.taken_at:
             errors['taken_at'] = 'A Taken dose must have a taken timestamp.'
         elif self.status != self.Status.TAKEN and self.taken_at:

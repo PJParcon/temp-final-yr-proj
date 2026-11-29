@@ -628,6 +628,77 @@ h1 {
     color: #006152;
 }
 
+.dose-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    margin: 1.5rem 0;
+}
+
+.dose-summary dt {
+    color: #52645e;
+    font-size: .875rem;
+}
+
+.dose-summary dd {
+    margin: .25rem 0 0;
+    color: #02594c;
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.dose-refresh {
+    margin-bottom: 1.5rem;
+}
+
+.dose-controls {
+    display: flex;
+    align-items: flex-end;
+    flex-direction: column;
+    gap: .75rem;
+}
+
+.dose-controls button,
+.dose-refresh button {
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.dose-status {
+    padding: .25rem .75rem;
+    border-radius: 1rem;
+    font-size: .875rem;
+    font-weight: 600;
+}
+
+.dose-status-pending {
+    background: #f3f3f3;
+    color: #444f55;
+}
+
+.dose-status-taken {
+    background: #ecfbf6;
+    color: #006152;
+}
+
+.dose-status-missed {
+    background: #fff0f0;
+    color: #9c2424;
+}
+
+.dose-status-skipped {
+    background: #eceef0;
+    color: #52606a;
+}
+
+@media (max-width: 40rem) {
+    .dose-controls {
+        width: 100%;
+        align-items: flex-start;
+    }
+}
+
 .dashboard-skip {
     position: absolute;
     top: -10rem;
