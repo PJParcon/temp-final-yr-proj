@@ -14,7 +14,7 @@
             <a class="dashboard-brand" href="{% url 'accounts:dashboard' %}">Trackly</a>
             <nav class="dashboard-nav" aria-label="Main navigation">
                 <a href="{% url 'accounts:dashboard' %}" {% if active_page == 'dashboard' %}aria-current="page"{% endif %}>
-                    <img class="dashboard-icon" src="{% static 'icons/dashboard.png' %}" alt="" width="24" height="24"> Dashboard
+                    <img class="dashboard-icon" src="{% static 'icons/dashboard-transparent.png' %}" alt="" width="24" height="24"> Dashboard
                 </a>
                 <a href="{% url 'medications:list' %}" {% if active_page == 'medications' %}aria-current="page"{% endif %}>
                     <img class="dashboard-icon" src="{% static 'icons/medications.png' %}" alt="" width="24" height="24"> Medications

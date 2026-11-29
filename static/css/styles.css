@@ -466,7 +466,11 @@ h1 {
     font-size: 1.1rem;
 }
 
-.overview-heading time,
+.overview-heading time {
+    color: #02594c;
+    font-size: .8rem;
+}
+
 .overview-status {
     padding: .25rem .65rem;
     border-radius: 1rem;
@@ -617,9 +621,6 @@ h1 {
 }
 
 .schedule-time {
-    padding: .4rem .75rem;
-    border-radius: .4rem;
-    background: #ecfbf6;
     color: #02594c;
     font-weight: 600;
 }
@@ -666,29 +667,23 @@ h1 {
 }
 
 .dose-status {
-    padding: .25rem .75rem;
-    border-radius: 1rem;
     font-size: .875rem;
     font-weight: 600;
 }
 
 .dose-status-pending {
-    background: #f3f3f3;
     color: #444f55;
 }
 
 .dose-status-taken {
-    background: #ecfbf6;
     color: #006152;
 }
 
 .dose-status-missed {
-    background: #fff0f0;
     color: #9c2424;
 }
 
 .dose-status-skipped {
-    background: #eceef0;
     color: #52606a;
 }
 
@@ -696,6 +691,75 @@ h1 {
     .dose-controls {
         width: 100%;
         align-items: flex-start;
+    }
+}
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1.5rem 0 2rem;
+}
+
+.dashboard-stats div {
+    padding: 1rem;
+    border: 1px solid #d5e4e1;
+    border-radius: .75rem;
+    background: #ecfbf6;
+}
+
+.dashboard-stats dt {
+    color: #52645e;
+    font-size: .875rem;
+}
+
+.dashboard-stats dd {
+    margin: .4rem 0 0;
+    color: #006152;
+    font-size: 1.75rem;
+    font-weight: 600;
+}
+
+.dashboard-section {
+    margin-bottom: 1.5rem;
+    padding: 1.25rem;
+    border: 1px solid #d5e4e1;
+    border-radius: .75rem;
+    background: #ffffff;
+}
+
+.dashboard-section h2 {
+    margin: 0 0 1rem;
+    color: #02594c;
+    font-size: 1.1rem;
+}
+
+.dashboard-section > p:last-child {
+    margin-bottom: 0;
+}
+
+.dashboard-next-dose {
+    padding: 0;
+}
+
+.dashboard-activity {
+    padding: 0;
+    border: 0;
+}
+
+.dashboard-overview .medication-notice a {
+    color: #006152;
+}
+
+@media (max-width: 48rem) {
+    .dashboard-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 30rem) {
+    .dashboard-stats {
+        grid-template-columns: 1fr;
     }
 }
 

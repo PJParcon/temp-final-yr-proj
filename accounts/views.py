@@ -4,6 +4,8 @@ from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
 from django.views.decorators.http import require_http_methods
 from django.utils import timezone
+from medications.dose_services import daily_doses, scheduled_datetime
+from medications.models import DoseLog
 from .forms import AccountDeletionForm, RegistrationForm, UsernameUpdateForm
 
 
@@ -32,12 +34,25 @@ def profile(request):
 
 @login_required
 def dashboard(request):
-    medications = request.user.medications.order_by('-created_at', '-pk')
+    now = timezone.now()
+    today = timezone.localdate(now, timezone.get_default_timezone())
+    entries, summary = daily_doses(request.user, today, now)
+    medication_count = request.user.medications.count()
+    has_configured_schedules = medication_count > 0 and request.user.medications.filter(
+        start_date__isnull=False, schedules__isnull=False,
+    ).exists()
+    # daily_doses already returns entries in chronological order.
+    next_dose = next((entry['dose'] for entry in entries
+                      if entry['status'] == DoseLog.Status.PENDING
+                      and scheduled_datetime(today, entry['dose'].scheduled_time) > now), None)
     return render(request, 'accounts/dashboard.html', {
         'active_page': 'dashboard',
-        'medications': medications,
-        'medication_count': medications.count(),
-        'today': timezone.localdate(),
+        'medication_count': medication_count,
+        'has_configured_schedules': has_configured_schedules,
+        'entries': entries,
+        'summary': summary,
+        'next_dose': next_dose,
+        'today': today,
     })
 
 

@@ -1,39 +1,61 @@
 {% extends 'accounts/dashboard_base.html' %}
+{% block title %}Dashboard{% endblock %}
 {% block content %}
-    <div class="medication-overview">
-        <h1>Dashboard</h1>
-        <p class="overview-intro">Your medication overview</p>
-        <div class="overview-stats">
-            <div class="overview-stat">
-                <strong>{{ medication_count }}</strong>
-                <span>Medications</span>
-            </div>
-            <div class="overview-stat">
-                <strong>2 / 3</strong>
-                <span>Doses taken <small>(example)</small></span>
-            </div>
-        </div>
+    <div class="medication-overview dashboard-overview">
         <div class="overview-heading">
-            <h2>Today's medications</h2>
-            <time datetime="{{ today|date:'Y-m-d' }}">{{ today|date:'l, j M' }}</time>
+            <h1>Dashboard</h1>
+            <time datetime="{{ today|date:'Y-m-d' }}">{{ today|date:'l, j F Y' }}</time>
         </div>
-        <p class="overview-note">All saved medications are shown. Statuses are example labels.</p>
-        <ul class="overview-medications">
-            {% for medication in medications %}
-                <li class="overview-medication">
+        <dl class="dashboard-stats" aria-label="Medication and dose statistics">
+            <div><dt>Total medications</dt><dd>{{ medication_count }}</dd></div>
+            <div><dt>Scheduled doses today</dt><dd>{{ summary.total }}</dd></div>
+            <div><dt>Taken today</dt><dd>{{ summary.taken }}</dd></div>
+            <div><dt>Pending today</dt><dd>{{ summary.pending }}</dd></div>
+            <div><dt>Missed today</dt><dd>{{ summary.missed }}</dd></div>
+            <div><dt>Skipped today</dt><dd>{{ summary.skipped }}</dd></div>
+        </dl>
+        {% if not medication_count %}
+            <p class="medication-notice">You have no saved medications. <a href="{% url 'medications:add' %}">Add Medication</a> to get started.</p>
+        {% elif not has_configured_schedules %}
+            <p class="medication-notice">You have no configured medication schedules. <a href="{% url 'medications:list' %}">View Medications</a> to configure scheduling.</p>
+        {% endif %}
+        <section class="dashboard-section" aria-labelledby="next-dose-heading">
+            <h2 id="next-dose-heading">Next scheduled medication</h2>
+            {% if next_dose %}
+                <div class="overview-medication dashboard-next-dose">
+                    <time class="schedule-time" datetime="{{ next_dose.scheduled_time|time:'H:i:s' }}">{{ next_dose.scheduled_time|time:'H:i' }}</time>
                     <div class="overview-medication-details">
-                        <h3>{{ medication.name }}</h3>
-                        <p>{{ medication.strength }} · {{ medication.dosage }} · {{ medication.get_medication_form_display }}</p>
-                        <p>{{ medication.frequency }}</p>
-                        {% if medication.instructions %}
-                            <p>{{ medication.instructions }}</p>
-                        {% endif %}
+                        <h3>{{ next_dose.medication_name }}</h3>
+                        <p><strong>Strength:</strong> {{ next_dose.medication_strength }}</p>
+                        <p><strong>Dosage:</strong> {{ next_dose.medication_dosage }}</p>
                     </div>
-                    <span class="overview-status">Pending</span>
-                </li>
-            {% empty %}
-                <li class="overview-empty">You haven't added any medications yet. <a href="{% url 'medications:add' %}">Add your first medication</a>.</li>
-            {% endfor %}
-        </ul>
+                </div>
+            {% else %}
+                <p>No further medication doses scheduled for today.</p>
+            {% endif %}
+        </section>
+        <section class="dashboard-section dashboard-activity" aria-labelledby="activity-heading">
+            <h2 id="activity-heading">Today's medication activity</h2>
+            <p class="overview-note">Taken entries are self-reported. Record or correct your dose entries on the Schedule page.</p>
+            <ul class="overview-medications">
+                {% for entry in entries %}
+                    <li class="overview-medication">
+                        <time class="schedule-time" datetime="{{ entry.dose.scheduled_time|time:'H:i:s' }}">{{ entry.dose.scheduled_time|time:'H:i' }}</time>
+                        <div class="overview-medication-details">
+                            <h3>{{ entry.dose.medication_name }}</h3>
+                            <p><strong>Strength:</strong> {{ entry.dose.medication_strength }}</p>
+                            <p><strong>Dosage:</strong> {{ entry.dose.medication_dosage }}</p>
+                            {% if entry.dose.medication_form %}<p><strong>Form:</strong> {{ entry.dose.medication_form|capfirst }}</p>{% endif %}
+                            {% if entry.dose.medication_instructions %}<p class="medication-instructions">{{ entry.dose.medication_instructions }}</p>{% endif %}
+                            {% if entry.dose.taken_at %}<p>Reported taken at {{ entry.dose.taken_at|date:'H:i' }}</p>{% endif %}
+                        </div>
+                        <span class="dose-status dose-status-{{ entry.status }}">{{ entry.status_label }}</span>
+                    </li>
+                {% empty %}
+                    <li class="overview-empty">No medication doses are scheduled for today.</li>
+                {% endfor %}
+            </ul>
+        </section>
+        <a class="button secondary" href="{% url 'medications:schedule' %}">View Full Schedule</a>
     </div>
 {% endblock %}
