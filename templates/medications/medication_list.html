@@ -1,0 +1,37 @@
+{% extends 'accounts/dashboard_base.html' %}
+{% block title %}Medications{% endblock %}
+{% block content_label %}Medications{% endblock %}
+{% block content %}
+    <div class="medication-overview medication-list-page">
+        <div class="overview-heading">
+            <h1>Medications</h1>
+            <a class="button primary" href="{% url 'medications:add' %}">Add Medication</a>
+        </div>
+        <p class="overview-intro">Manage your saved medications.</p>
+        {% for message in messages %}
+            <p class="medication-notice" role="status">{{ message }}</p>
+        {% endfor %}
+        <ul class="overview-medications">
+            {% for medication in medications %}
+                <li class="overview-medication">
+                    <div class="overview-medication-details">
+                        <h3>{{ medication.name }}</h3>
+                        <p><strong>Strength:</strong> {{ medication.strength }}</p>
+                        <p><strong>Dosage:</strong> {{ medication.dosage }}</p>
+                        <p><strong>Form:</strong> {{ medication.get_medication_form_display }}</p>
+                        <p><strong>Frequency:</strong> {{ medication.frequency }}</p>
+                        {% if medication.instructions %}
+                            <p class="medication-instructions"><strong>Instructions:</strong> {{ medication.instructions }}</p>
+                        {% endif %}
+                    </div>
+                    <div class="medication-actions">
+                        <a class="button secondary" href="{% url 'medications:edit' medication.pk %}">Edit<span class="visually-hidden"> {{ medication.name }}</span></a>
+                        <a class="button medication-danger" href="{% url 'medications:delete' medication.pk %}">Delete<span class="visually-hidden"> {{ medication.name }}</span></a>
+                    </div>
+                </li>
+            {% empty %}
+                <li class="overview-empty">You haven't added any medications yet. Use Add Medication to save your first entry.</li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endblock %}

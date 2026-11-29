@@ -43,7 +43,7 @@ def dashboard(request):
 
 @login_required
 def medications_placeholder(request):
-    return redirect('medications:add')
+    return redirect('medications:list')
 
 
 @login_required

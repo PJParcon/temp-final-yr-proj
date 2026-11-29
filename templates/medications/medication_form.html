@@ -1,9 +1,9 @@
 {% extends 'accounts/dashboard_base.html' %}
-{% block title %}Add medication{% endblock %}
+{% block title %}{% if medication %}Edit medication{% else %}Add medication{% endif %}{% endblock %}
 {% block content_label %}Medications{% endblock %}
 {% block content %}
     <div class="dashboard-profile medication-page">
-        <h1>Add Medication</h1>
+        <h1>{% if medication %}Edit Medication{% else %}Add Medication{% endif %}</h1>
         <p class="profile-intro">Enter the details from your prescription.</p>
         {% for message in messages %}
             <p role="status">{{ message }}</p>
@@ -20,7 +20,10 @@
                     </div>
                 {% endfor %}
             </div>
-            <button type="submit">Save Medication</button>
+            <div class="medication-actions">
+                <button type="submit">{% if medication %}Save Changes{% else %}Save Medication{% endif %}</button>
+                <a class="button secondary" href="{% url 'medications:list' %}">Cancel</a>
+            </div>
         </form>
     </div>
 {% endblock %}

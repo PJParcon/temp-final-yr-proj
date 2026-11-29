@@ -1,0 +1,17 @@
+{% extends 'accounts/dashboard_base.html' %}
+{% block title %}Delete medication{% endblock %}
+{% block content_label %}Medications{% endblock %}
+{% block content %}
+    <div class="dashboard-profile medication-page">
+        <h1>Delete Medication</h1>
+        <p>Are you sure you want to permanently delete <strong>{{ medication.name }}</strong>?</p>
+        <p>This cannot be undone.</p>
+        <form method="post">
+            {% csrf_token %}
+            <div class="medication-actions">
+                <button class="profile-delete" type="submit">Confirm Delete</button>
+                <a class="button secondary" href="{% url 'medications:list' %}">Cancel</a>
+            </div>
+        </form>
+    </div>
+{% endblock %}
