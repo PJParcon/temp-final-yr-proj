@@ -763,6 +763,37 @@ h1 {
     }
 }
 
+.dashboard-adherence {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.adherence-card {
+    margin-bottom: 0;
+    min-width: 0;
+}
+
+.adherence-percentage {
+    margin: .75rem 0;
+    color: #006152;
+    font-size: 2rem;
+    font-weight: 600;
+}
+
+.adherence-date-range,
+.adherence-coverage {
+    color: #52645e;
+    font-size: .875rem;
+}
+
+@media (max-width: 40rem) {
+    .dashboard-adherence {
+        grid-template-columns: 1fr;
+    }
+}
+
 .dashboard-skip {
     position: absolute;
     top: -10rem;

@@ -14,6 +14,10 @@
             <div><dt>Missed today</dt><dd>{{ summary.missed }}</dd></div>
             <div><dt>Skipped today</dt><dd>{{ summary.skipped }}</dd></div>
         </dl>
+        <div class="dashboard-adherence">
+            {% include 'accounts/adherence_card.html' with adherence=daily_adherence title='Daily adherence' heading_id='daily-adherence-heading' ratio_id='daily-adherence-ratio' only %}
+            {% include 'accounts/adherence_card.html' with adherence=weekly_adherence title='Weekly adherence' heading_id='weekly-adherence-heading' ratio_id='weekly-adherence-ratio' only %}
+        </div>
         {% if not medication_count %}
             <p class="medication-notice">You have no saved medications. <a href="{% url 'medications:add' %}">Add Medication</a> to get started.</p>
         {% elif not has_configured_schedules %}
@@ -36,7 +40,7 @@
         </section>
         <section class="dashboard-section dashboard-activity" aria-labelledby="activity-heading">
             <h2 id="activity-heading">Today's medication activity</h2>
-            <p class="overview-note">Taken entries are self-reported. Record or correct your dose entries on the Schedule page.</p>
+            <p class="overview-note">Taken entries are self reported. Record or correct your dose entries on the Schedule page.</p>
             <ul class="overview-medications">
                 {% for entry in entries %}
                     <li class="overview-medication">

@@ -1,0 +1,14 @@
+<section class="dashboard-section adherence-card" aria-labelledby="{{ heading_id }}">
+    <h2 id="{{ heading_id }}">{{ title }}</h2>
+    {% if adherence.start_date %}
+        <p class="adherence-date-range">{{ adherence.start_date|date:'j M Y' }} – {{ adherence.end_date|date:'j M Y' }}</p>
+    {% endif %}
+    {% if adherence.eligible %}
+        <p class="adherence-percentage">{{ adherence.percentage|floatformat:'-1' }}%</p>
+        <p id="{{ ratio_id }}">{{ adherence.taken }} of {{ adherence.eligible }} eligible doses taken</p>
+    {% else %}
+        <p class="adherence-percentage">N/A</p>
+        <p>{{ adherence.taken }} of {{ adherence.eligible }} eligible doses taken</p>
+        <p>No eligible doses in the available tracking information yet. Pending and future doses are excluded.</p>
+    {% endif %}
+</section>

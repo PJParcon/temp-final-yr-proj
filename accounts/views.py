@@ -5,6 +5,7 @@ from django.shortcuts import redirect, render
 from django.views.decorators.http import require_http_methods
 from django.utils import timezone
 from medications.dose_services import daily_doses, scheduled_datetime
+from medications.adherence_services import dashboard_adherence
 from medications.models import DoseLog
 from .forms import AccountDeletionForm, RegistrationForm, UsernameUpdateForm
 
@@ -37,6 +38,7 @@ def dashboard(request):
     now = timezone.now()
     today = timezone.localdate(now, timezone.get_default_timezone())
     entries, summary = daily_doses(request.user, today, now)
+    daily_adherence, weekly_adherence = dashboard_adherence(request.user, today, now, entries)
     medication_count = request.user.medications.count()
     has_configured_schedules = medication_count > 0 and request.user.medications.filter(
         start_date__isnull=False, schedules__isnull=False,
@@ -53,6 +55,8 @@ def dashboard(request):
         'summary': summary,
         'next_dose': next_dose,
         'today': today,
+        'daily_adherence': daily_adherence,
+        'weekly_adherence': weekly_adherence,
     })
 
 
