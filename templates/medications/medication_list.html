@@ -20,6 +20,13 @@
                         <p><strong>Dosage:</strong> {{ medication.dosage }}</p>
                         <p><strong>Form:</strong> {{ medication.get_medication_form_display }}</p>
                         <p><strong>Frequency:</strong> {{ medication.frequency }}</p>
+                        {% if medication.start_date and medication.schedules.all %}
+                            <p><strong>Daily times:</strong> {% for schedule in medication.schedules.all %}{{ schedule.scheduled_time|time:'H:i' }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+                        {% else %}
+                            <p>Schedule not configured. <a href="{% url 'medications:edit' medication.pk %}">Configure schedule</a></p>
+                        {% endif %}
+                        <p><strong>Start date:</strong> {% if medication.start_date %}{{ medication.start_date|date:'j M Y' }}{% else %}Not configured{% endif %}</p>
+                        <p><strong>End date:</strong> {% if medication.end_date %}{{ medication.end_date|date:'j M Y' }}{% else %}Ongoing{% endif %}</p>
                         {% if medication.instructions %}
                             <p class="medication-instructions"><strong>Instructions:</strong> {{ medication.instructions }}</p>
                         {% endif %}

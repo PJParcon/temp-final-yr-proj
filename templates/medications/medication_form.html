@@ -1,4 +1,5 @@
 {% extends 'accounts/dashboard_base.html' %}
+{% load static %}
 {% block title %}{% if medication %}Edit medication{% else %}Add medication{% endif %}{% endblock %}
 {% block content_label %}Medications{% endblock %}
 {% block content %}
@@ -8,11 +9,11 @@
         {% for message in messages %}
             <p role="status">{{ message }}</p>
         {% endfor %}
-        <form method="post">
+        <form method="post" id="medication-entry-form">
             {% csrf_token %}
             {{ form.non_field_errors }}
             <div class="medication-fields">
-                {% for field in form %}
+                {% for field in form.medication_fields %}
                     <div class="profile-field{% if field.name == 'name' or field.name == 'instructions' %} medication-field-wide{% endif %}">
                         {{ field.label_tag }}
                         {{ field }}
@@ -20,10 +21,25 @@
                     </div>
                 {% endfor %}
             </div>
+            <fieldset class="medication-times">
+                <legend>Daily medication times</legend>
+                <p class="profile-intro">Enter the times from your prescription or healthcare professional. No times are assigned automatically.</p>
+                <div class="medication-fields">
+                    {% for field in form.time_fields %}
+                        <div class="profile-field" data-medication-time="{{ forloop.counter }}">
+                            {{ field.label_tag }}
+                            {{ field }}
+                            {{ field.errors }}
+                        </div>
+                    {% endfor %}
+                </div>
+                <noscript><p>Enter one time per daily dose for your selected frequency. Leave unused time fields blank.</p></noscript>
+            </fieldset>
             <div class="medication-actions">
                 <button type="submit">{% if medication %}Save Changes{% else %}Save Medication{% endif %}</button>
                 <a class="button secondary" href="{% url 'medications:list' %}">Cancel</a>
             </div>
         </form>
     </div>
+    <script src="{% static 'js/medication_schedule.js' %}" defer></script>
 {% endblock %}

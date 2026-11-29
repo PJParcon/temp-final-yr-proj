@@ -19,7 +19,7 @@
                 <a href="{% url 'medications:list' %}" {% if active_page == 'medications' %}aria-current="page"{% endif %}>
                     <img class="dashboard-icon" src="{% static 'icons/medications.png' %}" alt="" width="24" height="24"> Medications
                 </a>
-                <a href="{% url 'accounts:schedule' %}" {% if active_page == 'schedule' %}aria-current="page"{% endif %}>
+                <a href="{% url 'medications:schedule' %}" {% if active_page == 'schedule' %}aria-current="page"{% endif %}>
                     <img class="dashboard-icon" src="{% static 'icons/schedule.png' %}" alt="" width="24" height="24"> Schedule
                 </a>
                 <a href="{% url 'accounts:profile' %}" {% if request.resolver_match.url_name == 'profile' %}aria-current="page"{% endif %}>

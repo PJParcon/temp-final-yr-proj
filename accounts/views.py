@@ -48,7 +48,7 @@ def medications_placeholder(request):
 
 @login_required
 def schedule_placeholder(request):
-    return render(request, 'accounts/schedule.html', {'active_page': 'schedule'})
+    return redirect('medications:schedule')
 
 
 @login_required

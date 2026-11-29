@@ -1,1 +1,44 @@
 {% extends 'accounts/dashboard_base.html' %}
+{% block title %}Schedule{% endblock %}
+{% block content_label %}Schedule{% endblock %}
+{% block content %}
+    <div class="medication-overview schedule-page">
+        <h1>Schedule</h1>
+        <p class="overview-intro">{{ selected_date|date:'l, j F Y' }}</p>
+        <form class="schedule-date-form" method="get">
+            <div class="profile-field">
+                {{ date_form.date.label_tag }}
+                {{ date_form.date }}
+                {{ date_form.date.errors }}
+            </div>
+            <button class="button primary" type="submit">View date</button>
+        </form>
+        <nav class="medication-actions schedule-navigation" aria-label="Schedule dates">
+            {% if previous_date %}<a class="button secondary" href="?date={{ previous_date|date:'Y-m-d' }}">Previous Day</a>{% endif %}
+            <a class="button secondary" href="?date={{ today|date:'Y-m-d' }}">Today</a>
+            {% if next_date %}<a class="button secondary" href="?date={{ next_date|date:'Y-m-d' }}">Next Day</a>{% endif %}
+        </nav>
+        {% if invalid_date %}
+            <p class="medication-notice">Enter a valid date to view your schedule.</p>
+        {% elif historical %}
+            <p class="medication-notice">Historical schedule reconstruction is not yet supported. Current medication times are not shown as a confirmed record of past doses.</p>
+        {% else %}
+            <ul class="overview-medications">
+                {% for schedule in schedules %}
+                    <li class="overview-medication">
+                        <time class="schedule-time" datetime="{{ schedule.scheduled_time|time:'H:i:s' }}">{{ schedule.scheduled_time|time:'H:i' }}</time>
+                        <div class="overview-medication-details">
+                            <h3>{{ schedule.medication.name }}</h3>
+                            <p><strong>Strength:</strong> {{ schedule.medication.strength }}</p>
+                            <p><strong>Dosage:</strong> {{ schedule.medication.dosage }}</p>
+                            <p><strong>Form:</strong> {{ schedule.medication.get_medication_form_display }}</p>
+                            {% if schedule.medication.instructions %}<p class="medication-instructions">{{ schedule.medication.instructions }}</p>{% endif %}
+                        </div>
+                    </li>
+                {% empty %}
+                    <li class="overview-empty">No medications are scheduled for this date.</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+{% endblock %}

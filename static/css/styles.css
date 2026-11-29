@@ -565,6 +565,69 @@ h1 {
     border: 0;
 }
 
+.medication-times {
+    min-width: 0;
+    margin: 0 0 1.5rem;
+    padding: 1rem;
+    border: 1px solid #b5d2c8;
+    border-radius: .5rem;
+}
+
+.medication-times legend {
+    padding: 0 .4rem;
+    color: #02594c;
+    font-weight: 600;
+}
+
+.medication-times .profile-intro {
+    margin-bottom: 1rem;
+    font-size: .875rem;
+}
+
+.schedule-date-form {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: .75rem;
+    margin: 1.5rem 0;
+}
+
+.schedule-date-form .profile-field {
+    margin: 0;
+}
+
+.schedule-date-form button {
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.schedule-date-form input:focus {
+    outline: none;
+    border-color: #73e6c2;
+    box-shadow: 0 0 0 1px #73e6c2;
+}
+
+.schedule-date-form .errorlist {
+    color: #9c2424;
+}
+
+.schedule-navigation {
+    margin-bottom: 1.5rem;
+}
+
+.schedule-time {
+    padding: .4rem .75rem;
+    border-radius: .4rem;
+    background: #ecfbf6;
+    color: #02594c;
+    font-weight: 600;
+}
+
+.medication-list-page .overview-medication-details a {
+    color: #006152;
+}
+
 .dashboard-skip {
     position: absolute;
     top: -10rem;
